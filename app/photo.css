@@ -105,3 +105,5 @@
   .photo-hero-pot { transform: none; }
   .photo-wholesale .banner-pot { animation: none; }
 }
+
+@media(max-width:700px){.photo-stage .garden-caption{top:8%;bottom:auto;right:6%;font-size:17px;background:#294334b8;padding:6px 10px;border-radius:20px}}

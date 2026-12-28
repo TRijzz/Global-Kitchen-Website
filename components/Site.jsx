@@ -36,7 +36,7 @@ function Footer() {
       <a href={whatsapp('Hello Global Kitchen Center')} target="_blank" rel="noreferrer">WhatsApp ↗</a>
       <a href={map} target="_blank" rel="noreferrer">View map ↗</a>
     </div>
-  </div><div className="footer-bottom">© {new Date().getFullYear()} Global Kitchen Center <a className="photo-credit" href="https://commons.wikimedia.org/wiki/File:QEF_Rooftop_garden_30.jpg">Garden photo by Suresh Khole, CC BY-SA 4.0 (resized)</a></div></footer>;
+  </div><div className="footer-bottom">© {new Date().getFullYear()} Global Kitchen Center <a className="photo-credit" href="https://www.pexels.com/photo/leaf-plants-pot-roof-946631/">Patio photo by Jimmy Chan on Pexels</a> · <a className="photo-credit" href="https://www.pexels.com/license/">Pexels license</a></div></footer>;
 }
 
 function EnquiryModal({ initial, close }) {

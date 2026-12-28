@@ -42,8 +42,9 @@ export default function Experience({ onEnquire }) {
         tl.to('.hero-copy',{opacity:0,y:-25,duration:.28},0)
           .to('.photo-wash',{opacity:.12,duration:.55},0)
           .to('.terrace-backdrop',{filter:'blur(0px) brightness(1)',scale:1.025,duration:.7},.05)
-          .to('.hero-pot',{x:()=>window.innerWidth>700?-stage.current.clientWidth*.29:0,y:()=>stage.current.clientHeight*.14,rotate:0,rotateY:0,scale:.8,duration:.7,ease:'none'},.15)
-          .to('.hero-pot',{y:()=>stage.current.clientHeight*.18,scale:.78,duration:.15,ease:'power2.out'},.85)
+          .to('.hero-pot',{x:()=>window.innerWidth>700?-stage.current.clientWidth*.29:0,y:()=>stage.current.clientHeight*(window.innerWidth > 700 ? .14 : .02),rotate:0,rotateY:0,scale:.8,duration:.7,ease:'none'},.15)
+          .to('.hero-pot',{y:()=>stage.current.clientHeight*(window.innerWidth > 700 ? .18 : .035),scale:.78,duration:.15,ease:'power2.out'},.85)
+          .to('.scroll-hint',{opacity:0,duration:.2},.6)
           .to('.garden-caption',{opacity:1,duration:.15},.85);
       },stage);
     });

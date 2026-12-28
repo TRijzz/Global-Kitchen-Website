@@ -1,0 +1,7 @@
+{
+  "/api/chat/route": "/api/chat",
+  "/_not-found/page": "/_not-found",
+  "/page": "/",
+  "/shop/[id]/page": "/shop/[id]",
+  "/shop/page": "/shop"
+}

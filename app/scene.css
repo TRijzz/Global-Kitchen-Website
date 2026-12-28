@@ -1,0 +1,97 @@
+/* The background and both landing points use the same cover projection. */
+.photo-stage .terrace-backdrop {
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 53%;
+}
+.photo-stage::before { opacity: var(--text-blur, 1); }
+.photo-stage .photo-hero-pot {
+  left: 54%;
+  right: auto;
+  top: 13%;
+  width: min(37%, 555px);
+  height: 72%;
+  z-index: 2;
+  transform-origin: center center;
+}
+.scene-pot .photo-pot::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 19%;
+  bottom: -3%;
+  width: 93%;
+  height: 9%;
+  border-radius: 50%;
+  background: rgba(43, 32, 20, .20);
+  filter: blur(6px);
+  transform: skewX(-28deg) rotate(-3deg);
+  transform-origin: left center;
+}
+.scene-pot .photo-shadow, .photo-hero-pot .photo-shadow {
+  z-index: 1;
+  left: 20%;
+  width: 60%;
+  bottom: -1.2%;
+  height: 6%;
+  background: radial-gradient(ellipse, rgba(33,24,16,.65) 0%, rgba(40,29,19,.38) 46%, transparent 75%);
+  filter: blur(2px);
+}
+.scene-pot .photo-pot img, .photo-hero-pot .photo-pot img {
+  z-index: 2;
+  filter: sepia(.08) saturate(.88) contrast(.96) brightness(.95) blur(.22px);
+}
+.photo-hero-pot .photo-pot::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 19%;
+  bottom: -3%;
+  width: 93%;
+  height: 9%;
+  border-radius: 50%;
+  background: rgba(43,32,20,.20);
+  filter: blur(6px);
+  transform: skewX(-28deg) rotate(-3deg);
+}
+.photo-wholesale {
+  background-position: var(--scene-position-x, 50%) var(--scene-position-y, 75%);
+}
+.scene-anchor { position: absolute; z-index: 3; pointer-events: none; }
+.blue-anchor .banner-pot {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  animation-name: photo-rise;
+}
+.blue-anchor .photo-pot img { filter: sepia(.08) saturate(.88) contrast(.96) brightness(.95) blur(.22px); }
+@media (max-width: 700px) {
+  .photo-stage .terrace-backdrop { background-position: 58% 53%; }
+  .photo-stage .photo-hero-pot { left: 17%; right: auto; top: 49%; width: 66%; height: 43%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blue-anchor .banner-pot { animation: none; }
+}
+
+/* Keep the cut-out and its contact shadow aligned to the card floor. */
+.landing-grid .product-card:has(.product-number) .product-image .photo-pot { width: 100%; height: 100%; }
+.landing-grid .product-image .photo-shadow { bottom: 8%; left: 21%; width: 58%; }
+.landing-grid .product-image img { transform-origin: center bottom; }
+.landing-grid .product-card[data-product-code="4012"] .photo-pot img {
+  transform: scale(1.2);
+  transform-origin: center bottom;
+}
+.landing-grid .product-card[data-product-code="4012"] .photo-shadow {
+  bottom: -1%; left: 20%; width: 60%;
+}
+
+/* Preserve the original product photograph and zoom from its base. */
+.product-card:hover .product-image .photo-pot,
+.product-card:focus-within .product-image .photo-pot { transform: scale(1.05); }
+.product-image .photo-pot img,
+.product-card:hover .product-image .photo-pot img { filter: none; }
+.landing-grid .product-card[data-product-code="4012"] .photo-pot img {
+  transform: scale(1.2);
+  transform-origin: center bottom;
+}

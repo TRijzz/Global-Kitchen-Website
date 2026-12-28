@@ -1,8 +1,9 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import PhotoPot from './PhotoPot';
-import { products, colors as palette } from '../lib/catalog';
+import AnchoredPot from './AnchoredPot';
+import { products } from '../lib/catalog';
 
 export function Brand({ light = false }) {
   return <Link href="/" className={'brand '+(light?'light':'')} aria-label="Global Kitchen Center home">
@@ -12,8 +13,7 @@ export function Brand({ light = false }) {
 }
 
 export function ProductCard({ product }) {
-  const [color,setColor]=useState(product.colors[0]);
-  return <article className="product-card">
+  return <article className="product-card" data-product-code={product.id}>
     <div className="product-visual">
       <Link href={'/shop/'+product.id} className="product-image" aria-label={'View '+product.name}>
         <PhotoPot product={product}/>
@@ -23,8 +23,6 @@ export function ProductCard({ product }) {
     <div className="card-info">
       <div className="card-heading"><Link href={'/shop/'+product.id}>{product.name}</Link><Link className="arrow-circle" href={'/shop/'+product.id} aria-label={'View '+product.name}>↗</Link></div>
       <p>{product.description}</p>
-      <div className="swatch-row" aria-label="Color preference">{product.colors.map(c=><button key={c} className={'swatch '+(color===c?'active':'')} style={{'--swatch':palette[c]}} onClick={()=>setColor(c)} aria-label={'Color preference '+c} aria-pressed={color===c}/>)}</div>
-      <span className="color-caption">Preference: {color}</span>
     </div>
   </article>;
 }
@@ -32,23 +30,12 @@ export function ProductCard({ product }) {
 export default function Experience({ onEnquire }) {
   const stage=useRef(null);
   useEffect(()=>{
-    let ctx, cancelled=false;
+    let cleanup, cancelled=false;
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    Promise.all([import('gsap'),import('gsap/ScrollTrigger')]).then(([g,s])=>{
-      if(cancelled||!stage.current)return;
-      const gsap=g.gsap||g.default; gsap.registerPlugin(s.ScrollTrigger);
-      ctx=gsap.context(()=>{
-        const tl=gsap.timeline({scrollTrigger:{trigger:stage.current,start:'top top+=65',end:'+=750',pin:true,scrub:1,invalidateOnRefresh:true}});
-        tl.to('.hero-copy',{opacity:0,y:-25,duration:.28},0)
-          .to('.photo-wash',{opacity:.12,duration:.55},0)
-          .to('.terrace-backdrop',{filter:'blur(0px) brightness(1)',scale:1.025,duration:.7},.05)
-          .to('.hero-pot',{x:()=>window.innerWidth>700?-stage.current.clientWidth*.29:0,y:()=>stage.current.clientHeight*(window.innerWidth > 700 ? .14 : .02),rotate:0,rotateY:0,scale:.8,duration:.7,ease:'none'},.15)
-          .to('.hero-pot',{y:()=>stage.current.clientHeight*(window.innerWidth > 700 ? .18 : .035),scale:.78,duration:.15,ease:'power2.out'},.85)
-          .to('.scroll-hint',{opacity:0,duration:.2},.6)
-          .to('.garden-caption',{opacity:1,duration:.15},.85);
-      },stage);
+    import('./heroMotion').then(({animateHero})=>{
+      if(!cancelled && stage.current) cleanup=animateHero(stage.current);
     });
-    return ()=>{cancelled=true;ctx?.revert()};
+    return ()=>{cancelled=true;cleanup?.()};
   },[]);
   return <>
     <section className="hero-stage photo-stage" ref={stage}>
@@ -62,8 +49,8 @@ export default function Experience({ onEnquire }) {
           <div className="hero-badges"><span>✦ &nbsp; Local business</span><span>▦ &nbsp; Wholesale available</span></div>
           <Link href="/shop" className="button primary">Explore products <span>↗</span></Link>
         </div>
-        <div className="hero-pot photo-hero-pot"><PhotoPot product={products[1]} priority/></div>
       </div>
+      <div className="hero-pot photo-hero-pot scene-pot"><PhotoPot product={{...products[1],image:"/products/8000-scene.png"}} priority/></div>
       <div className="scroll-hint"><span>↓</span> SCROLL TO EXPLORE</div>
       <div className="garden-caption">A garden in every corner</div>
     </section>
@@ -77,7 +64,7 @@ export default function Experience({ onEnquire }) {
     </section>
     <section className="wholesale photo-wholesale" id="wholesale">
       <div className="wholesale-content"><div className="eyebrow">FOR RETAIL PARTNERS</div><h2>Contact us for wholesale supply to retailers</h2><p>Looking to stock our pots? Tell us what your shop needs and let’s talk.</p><button className="button primary" onClick={()=>onEnquire()}>Send enquiry ↗</button></div>
-      <div className="banner-pot"><PhotoPot product={products[3]}/></div>
+      <AnchoredPot product={products[3]}/>
     </section>
   </>;
 }

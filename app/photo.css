@@ -1,0 +1,107 @@
+/* Photo presentation keeps original product pixels and proportions intact. */
+.photo-stage {
+  background: #617559;
+  isolation: isolate;
+}
+.terrace-backdrop {
+  position: absolute;
+  inset: -2%;
+  background: center 53% / cover no-repeat url('/terrace-garden.webp');
+  filter: blur(2px) brightness(.82);
+  transform-origin: center;
+  z-index: -2;
+}
+.photo-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(22,43,30,.85) 0%, rgba(26,47,33,.70) 35%, rgba(33,48,31,.2) 65%, transparent 100%);
+  pointer-events: none;
+}
+.photo-stage:before {
+  content: '';
+  position: absolute;
+  inset: 0 38% 0 0;
+  z-index: -1;
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(90deg, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+.photo-stage .hero-copy { color: #fff9e9; }
+.photo-stage .hero-copy h1 em { color: #f1ddb1; }
+.photo-stage .hero-copy p, .photo-stage .eyebrow { color: #f1eedf; }
+.photo-stage .hero-badges span { color: #fff8e7; background: #243b3080; border-color: #ffffff60; }
+.photo-stage .scroll-hint { color: #fff7e6; }
+.photo-stage .scroll-hint span { border-color: #fff7e688; }
+.photo-hero-pot {
+  left: auto;
+  right: 9%;
+  top: 13%;
+  width: 37%;
+  height: 72%;
+  transform: perspective(1100px) rotateY(-8deg) rotate(-6deg);
+  transform-origin: 50% 82%;
+  pointer-events: none;
+}
+.photo-pot {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+.photo-pot img, .product-image .photo-pot img, .detail-visual .photo-pot img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: normal;
+  filter: none;
+  z-index: 1;
+}
+.photo-shadow {
+  position: absolute;
+  left: 19%;
+  width: 62%;
+  height: 5%;
+  bottom: 0;
+  border-radius: 50%;
+  background: rgba(33, 32, 22, .42);
+  filter: blur(9px);
+  z-index: 0;
+}
+.photo-hero-pot .photo-shadow { bottom: -1%; height: 7%; filter: blur(15px); }
+.photo-stage .garden-caption { color: #fff7e6; text-shadow: 0 1px 5px #233626; }
+.product-visual, .product-card:nth-child(3n+2) .product-visual, .product-card:nth-child(3n) .product-visual {
+  background: linear-gradient(145deg, #e6e9dc, #f6e7d1);
+}
+.product-image { display: flex; align-items: flex-end; justify-content: center; padding: 12% 10% 10%; }
+.product-image .photo-pot { height: 100%; transition: transform .25s ease; transform-origin: center bottom; }
+.product-card:hover .product-image .photo-pot { transform: translateY(-3px); }
+.product-card:hover .product-image img { transform: none; filter: none; }
+.product-card:hover { transform: none; }
+.color-caption { display: block; font-size: 11px; color: var(--muted); margin-top: 8px; }
+.detail-visual { padding: 10%; }
+.photo-wholesale {
+  background: #657557 center 55% / cover no-repeat url('/terrace-garden.webp');
+}
+.photo-wholesale:after { background: linear-gradient(90deg, #263e2bed 0%, #2e4733b5 38%, #31463115 75%, transparent 100%); }
+.photo-wholesale .wholesale-content, .photo-wholesale .wholesale-content p, .photo-wholesale .eyebrow { color: #fff7e6; }
+.photo-wholesale .banner-pot { animation-name: photo-rise; }
+@keyframes photo-rise { from { transform: translateY(55px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.photo-credit { font-size: 11px; color: #d4e0cd; margin-left: 16px !important; display: inline !important; text-decoration: underline; }
+@media (max-width: 700px) {
+  .terrace-backdrop { background-position: 58% center; }
+  .photo-wash { background: linear-gradient(180deg, #253c2de8 0%, #273f2da8 45%, #283c2920 80%); }
+  .photo-stage:before { inset: 0 0 45% 0; mask-image: linear-gradient(#000, transparent); }
+  .photo-hero-pot { left: 17%; right: auto; top: 49%; width: 66%; height: 43%; }
+  .photo-wholesale:after { background: linear-gradient(90deg, #263e2bf2, #263e2b99 65%, #263e2b33); }
+  .photo-credit { display: block !important; margin: 6px 0 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-hero-pot { transform: none; }
+  .photo-wholesale .banner-pot { animation: none; }
+}

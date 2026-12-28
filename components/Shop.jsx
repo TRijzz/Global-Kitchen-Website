@@ -1,11 +1,10 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { products, colors } from '../lib/catalog';
 import { ProductCard } from './Experience';
 import { useEnquiry } from './Site';
-const PotScene=dynamic(()=>import('./PotScene'),{ssr:false});
+import PhotoPot from './PhotoPot';
 
 export function Shop() {
   const [query,setQuery]=useState(''), [category,setCategory]=useState('All');
@@ -19,20 +18,18 @@ export function Shop() {
     {!filtered.length&&<p className="empty">No products match your search. Try another term or category.</p>}
   </main>;
 }
-
 export function ProductDetail({id}) {
   const product=products.find(p=>p.id===id);
-  const [color,setColor]=useState(product?.colors[0]), [preview,setPreview]=useState(false);
+  const [color,setColor]=useState(product?.colors[0]);
   const enquire=useEnquiry();
   if(!product)return <main className="section-wrap shop-page"><h1>Product not found</h1><Link href="/shop">Back to shop</Link></main>;
   return <main className="detail-page section-wrap">
     <Link className="back-link" href="/shop">← Back to collection</Link>
-    <div className="detail-grid"><div className="detail-visual">{preview?<PotScene id={id} color={color} floating/>:<img src={product.image} alt={product.name}/>}</div>
+    <div className="detail-grid"><div className="detail-visual"><PhotoPot product={product} priority/></div>
       <div className="detail-copy"><div className="eyebrow">{product.category} · {product.id}</div><h1>{product.name}</h1><p>{product.description}</p>
-        <div className="swatch-label">Color · {color}</div><div className="swatch-row">{product.colors.map(c=><button key={c} className={'swatch '+(c===color?'active':'')} style={{'--swatch':colors[c]}} onClick={()=>{setColor(c);setPreview(true)}} aria-label={c} aria-pressed={c===color}/>)}</div>
-        <button className="text-button" onClick={()=>setPreview(!preview)}>{preview?'View product photo':'View 3D model'}</button>
+        <div className="swatch-label">Color preference · {color}</div><div className="swatch-row">{product.colors.map(c=><button key={c} className={'swatch '+(c===color?'active':'')} style={{'--swatch':colors[c]}} onClick={()=>setColor(c)} aria-label={c} aria-pressed={color===c}/>)}</div>
         <button className="button primary" onClick={()=>enquire(product)}>Enquire on WhatsApp ↗</button>
-        <p className="detail-note">Colors shown in 3D are illustrative. Confirm availability with our team.</p>
+        <p className="detail-note">Photo shows one finish. Confirm color availability with our team.</p>
       </div>
     </div>
   </main>;

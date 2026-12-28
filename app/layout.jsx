@@ -1,4 +1,5 @@
 import './globals.css';
+import './photo.css';
 import Site from '../components/Site';
 
 export const metadata = {
